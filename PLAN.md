@@ -77,5 +77,5 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 ## Risks and open questions
 
 - **Work calendar ICS may be disabled** by the Google Workspace admin. In that case, Phase 4's OAuth source moves up to Phase 1.
-- **Time zones on recurring events:** node-ical's rrule expansion has had edge cases. Verify this in Phase 1 with a real recurring meeting.
+- **Time zones on recurring events:** node-ical 0.20's rrule expansion shifted TZID events by the machine's UTC offset and missed some overrides. Upgraded to 0.27 and switched to `expandRecurringEvent`, which was correct in synthetic tests (Kyiv/UTC/New York machine TZ, DST, EXDATE, moved and cancelled occurrences). Still verify in Phase 1 with a real Google feed.
 - **AppleScript + Spotify:** this works today, but Spotify could change its scripting dictionary. The source is isolated, so swapping it for the Web API later means rewriting one file.

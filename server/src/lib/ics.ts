@@ -10,10 +10,36 @@ export interface IcsEvent {
   location: string | null;
 }
 
-/** Fetches one or more ICS feeds and returns events overlapping [from, to], recurrences expanded. */
+// Last error per feed, so a feed that keeps failing logs once rather than every poll.
+const feedErrors = new Map<string, string>();
+
+/**
+ * Fetches one or more ICS feeds and returns events overlapping [from, to], recurrences expanded.
+ * One broken feed doesn't hide the others; it only throws if every feed fails.
+ */
 export async function fetchIcsEvents(urls: string[], from: Date, to: Date): Promise<IcsEvent[]> {
-  const perFeed = await Promise.all(urls.map((url) => fetchFeed(url, from, to)));
-  return perFeed.flat().sort((a, b) => a.start.getTime() - b.start.getTime());
+  const results = await Promise.allSettled(urls.map((url) => fetchFeed(url, from, to)));
+  const events: IcsEvent[] = [];
+  const failures: string[] = [];
+
+  results.forEach((r, i) => {
+    const url = urls[i]!;
+    if (r.status === 'fulfilled') {
+      events.push(...r.value);
+      feedErrors.delete(url);
+      return;
+    }
+    // Never log the URL itself: secret iCal addresses are credentials.
+    const message = `feed ${i + 1}: ${r.reason instanceof Error ? r.reason.message : String(r.reason)}`;
+    failures.push(message);
+    if (feedErrors.get(url) !== message) {
+      feedErrors.set(url, message);
+      if (urls.length > 1) console.warn(`[ics] ${message}`);
+    }
+  });
+
+  if (failures.length === urls.length) throw new Error(failures.join('; '));
+  return events.sort((a, b) => a.start.getTime() - b.start.getTime());
 }
 
 async function fetchFeed(url: string, from: Date, to: Date): Promise<IcsEvent[]> {
@@ -25,44 +51,29 @@ async function fetchFeed(url: string, from: Date, to: Date): Promise<IcsEvent[]>
   for (const item of Object.values(data)) {
     if (!item || item.type !== 'VEVENT') continue;
     const ev = item as VEvent;
-    if (String((ev as { status?: string }).status ?? '').toUpperCase() === 'CANCELLED') continue;
 
-    if (!ev.rrule) {
-      pushIfOverlaps(out, toEvent(ev, ev.start, ev.end), from, to);
-      continue;
-    }
-
-    // Recurring: expand occurrences, honouring EXDATEs and per-occurrence overrides.
-    const durationMs = Math.max((ev.end ?? ev.start).getTime() - ev.start.getTime(), 0);
-    const occurrences = ev.rrule.between(new Date(from.getTime() - durationMs), to, true);
-    for (const occ of occurrences) {
-      const keys = [occ.toISOString(), occ.toISOString().slice(0, 10)];
-      if (keys.some((k) => ev.exdate?.[k])) continue;
-
-      const override = keys.map((k) => ev.recurrences?.[k]).find(Boolean) as VEvent | undefined;
-      if (override) {
-        pushIfOverlaps(out, toEvent(override, override.start, override.end), from, to);
-      } else {
-        pushIfOverlaps(out, toEvent(ev, occ, new Date(occ.getTime() + durationMs)), from, to);
-      }
+    // Handles TZID, DST, EXDATE and RECURRENCE-ID overrides; non-recurring events come back as one instance.
+    const instances = ical.expandRecurringEvent(ev, { from, to, expandOngoing: true });
+    for (const inst of instances) {
+      if (isCancelled(inst.event)) continue;
+      const start = new Date(inst.start.getTime());
+      const end = new Date((inst.end ?? inst.start).getTime());
+      if (!(end > from && start < to)) continue;
+      out.push({
+        uid: `${ev.uid}:${start.toISOString()}`,
+        title: text(inst.summary) || 'Untitled',
+        start,
+        end,
+        allDay: inst.isFullDay,
+        location: text(inst.event.location) || null,
+      });
     }
   }
   return out;
 }
 
-function toEvent(ev: VEvent, start: Date, end: Date | undefined): IcsEvent {
-  return {
-    uid: `${ev.uid}:${start.toISOString()}`,
-    title: text(ev.summary) || 'Untitled',
-    start,
-    end: end ?? start,
-    allDay: (ev as { datetype?: string }).datetype === 'date',
-    location: text(ev.location) || null,
-  };
-}
-
-function pushIfOverlaps(out: IcsEvent[], ev: IcsEvent, from: Date, to: Date) {
-  if (ev.end > from && ev.start < to) out.push(ev);
+function isCancelled(ev: VEvent) {
+  return String((ev as { status?: string }).status ?? '').toUpperCase() === 'CANCELLED';
 }
 
 // node-ical returns either a string or { val, params } for text properties.
