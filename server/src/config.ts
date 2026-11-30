@@ -38,10 +38,14 @@ export const config = {
   },
 
   outages: {
-    queue: env.OUTAGES_QUEUE ?? '6.1',
-    provider: (env.OUTAGES_PROVIDER === 'ics' ? 'ics' : 'manual') as 'ics' | 'manual',
-    icsUrls: list(env.OUTAGES_ICS_URLS),
-    icsFilter: env.OUTAGES_ICS_FILTER ? new RegExp(env.OUTAGES_ICS_FILTER, 'i') : null,
-    file: resolve(ROOT, env.OUTAGES_FILE ?? 'outages.json'),
+    queue: env.OUTAGES_QUEUE || '6.1',
+  },
+
+  alerts: {
+    token: env.ALERTS_TOKEN ?? '',
+    /** alerts.in.ua location UID; 27 = Lviv Oblast */
+    oblastUid: env.ALERTS_OBLAST_UID || '27',
+    /** Oblast name as the keyless fallback feed spells it (used when there's no token). */
+    oblastName: env.ALERTS_OBLAST_NAME || 'Львівська область',
   },
 };

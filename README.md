@@ -9,7 +9,6 @@ See [PLAN.md](./PLAN.md) for the architecture and roadmap.
 ```bash
 npm install
 cp .env.example .env              # fill in CALENDAR_ICS_URLS etc.
-cp outages.example.json outages.json   # only if OUTAGES_PROVIDER=manual
 ```
 
 **Calendar ICS URL:** in Google Calendar go to Settings → (your calendar) → Integrate calendar → *Secret address in iCal format*. For several calendars, separate the URLs with commas.
@@ -31,7 +30,7 @@ To leave kiosk mode, press `⌘Q` in Chrome.
 
 1. Add its data type to `SourceData` in `shared/types.ts`
 2. Create `server/src/sources/<name>.ts` that implements `Source<'<name>'>`, and register it in `server/src/index.ts`
-3. Create `web/src/widgets/<Name>.tsx` and place it in `App.tsx`
+3. Create `web/src/widgets/<Name>.tsx` and place it in `App.tsx`. Follow [web/DESIGN.md](web/DESIGN.md)
 
 ## Structure
 
@@ -42,11 +41,15 @@ server/src/
   hub.ts                 polls sources, dedupes, broadcasts
   config.ts              .env loading
   lib/ics.ts             ICS fetch + recurrence expansion
+  lib/loe.ts             Lvivoblenergo schedule API fetch + parsing
   sources/               nowPlaying · calendar · weather · outages
 web/src/
   App.tsx                layout + night dimming
   lib/hooks.ts           useDashboard (SSE), useNow
   widgets/               Clock · NowPlaying · Meetings · Outages · Weather
   settings.ts            locale, night hours, "soon" thresholds
+  components/            Backdrop (blurred cover light) · Note (source errors)
+  lib/artColor.ts        accent colour sampled from the album cover
+  styles/                tokens.css · base.css · app.css
 scripts/kiosk.sh         launches the whole thing full screen
 ```

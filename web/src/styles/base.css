@@ -1,0 +1,18 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  /* Root size scales with the screen: 16px at ~1440px wide, never below 14px or above 22px. */
+  font-size: clamp(14px, 1.1vw, 22px);
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--room);
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body, #root { height: 100%; overflow: hidden; }
+body { cursor: none; background: var(--room); user-select: none; }
+ul, ol { list-style: none; }
+svg { flex-shrink: 0; }
+img { display: block; }
+::selection { background: var(--accent); color: var(--ink); }

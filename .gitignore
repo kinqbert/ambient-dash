@@ -1,5 +1,4 @@
 node_modules
 dist
 .env
-outages.json
 .DS_Store

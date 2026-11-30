@@ -1,6 +1,6 @@
 // Types shared by server and web. Type-only — never import runtime values from here.
 
-export type SourceId = 'nowPlaying' | 'calendar' | 'weather' | 'outages';
+export type SourceId = 'nowPlaying' | 'calendar' | 'weather' | 'outages' | 'alerts';
 
 export interface Track {
   title: string;
@@ -60,9 +60,19 @@ export interface OutageWindow {
 
 export interface OutageState {
   queue: string;
-  provider: 'manual' | 'ics';
   /** Current and upcoming windows (next ~48h), sorted and merged. */
   windows: OutageWindow[];
+}
+
+export interface AlertsState {
+  /** e.g. "Lviv Oblast" */
+  region: string;
+  /** active = the whole oblast; partial = only some raions/hromadas */
+  status: 'clear' | 'active' | 'partial';
+  /** ISO start of the earliest running alert, null when clear. */
+  since: string | null;
+  /** Names of the alerted areas when partial. */
+  areas: string[];
 }
 
 export interface SourceData {
@@ -70,6 +80,7 @@ export interface SourceData {
   calendar: CalendarState;
   weather: WeatherState;
   outages: OutageState;
+  alerts: AlertsState;
 }
 
 export interface DashboardState {

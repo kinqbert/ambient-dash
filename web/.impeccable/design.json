@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: ambient-dash",
+  "extensions": {
+    "colorMeta": {
+      "accent-slate": {
+        "role": "primary",
+        "displayName": "Reference Slate / Cover-Borrowed Accent",
+        "canonical": "#506182; at runtime hsl(<cover hue> 24-36% 38%) via --accent",
+        "tonalRamp": [
+          "#21252c",
+          "#353c4a",
+          "#48546b",
+          "#596b8c",
+          "#7384a6",
+          "#94a0b7",
+          "#c4cad4",
+          "#f1f2f4"
+        ]
+      },
+      "stone": {
+        "role": "secondary",
+        "displayName": "Warm Stone",
+        "canonical": "#adaba3",
+        "tonalRamp": [
+          "#282725",
+          "#42413d",
+          "#5d5c55",
+          "#79766d",
+          "#929086",
+          "#aaa8a2",
+          "#cecdca",
+          "#f3f2f2"
+        ]
+      },
+      "room": {
+        "role": "neutral",
+        "displayName": "Charcoal Room",
+        "canonical": "#232325",
+        "tonalRamp": [
+          "#262627",
+          "#3f3f41",
+          "#57575b",
+          "#707076",
+          "#89898f",
+          "#a4a4a8",
+          "#cbcbcd",
+          "#f2f2f2"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Board Black",
+        "canonical": "#111113",
+        "tonalRamp": [
+          "#252527",
+          "#3d3d42",
+          "#55555d",
+          "#6d6d79",
+          "#868692",
+          "#a2a2aa",
+          "#cacace",
+          "#f2f2f3"
+        ]
+      },
+      "tile": {
+        "role": "neutral",
+        "displayName": "Tile Grey",
+        "canonical": "#1e1e21",
+        "tonalRamp": [
+          "#252527",
+          "#3e3e42",
+          "#56565d",
+          "#6e6e78",
+          "#878791",
+          "#a2a2a9",
+          "#cacace",
+          "#f2f2f3"
+        ]
+      },
+      "tile-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Grey",
+        "canonical": "#29292d",
+        "tonalRamp": [
+          "#252527",
+          "#3e3e42",
+          "#56565d",
+          "#6e6e78",
+          "#878791",
+          "#a2a2a9",
+          "#cacace",
+          "#f2f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Bone Ink",
+        "canonical": "#efece3",
+        "tonalRamp": [
+          "#2c2920",
+          "#4c4634",
+          "#6d6345",
+          "#908155",
+          "#aa9b6f",
+          "#bab092",
+          "#d5d0c3",
+          "#f4f3f1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ash Ink",
+        "canonical": "#b9b6ad",
+        "tonalRamp": [
+          "#282724",
+          "#43423c",
+          "#5f5c53",
+          "#7b776a",
+          "#959184",
+          "#aca9a0",
+          "#cfcdc9",
+          "#f3f2f2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Dust Ink",
+        "canonical": "#8c8a83",
+        "tonalRamp": [
+          "#272725",
+          "#41413e",
+          "#5c5b56",
+          "#77756f",
+          "#908f88",
+          "#a9a7a3",
+          "#cdcdcb",
+          "#f2f2f2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#37373b",
+        "tonalRamp": [
+          "#252527",
+          "#3e3e41",
+          "#57575c",
+          "#6f6f77",
+          "#888890",
+          "#a3a3a8",
+          "#cbcbcd",
+          "#f2f2f2"
+        ]
+      },
+      "stone-ink": {
+        "role": "neutral",
+        "displayName": "Stone Ink",
+        "canonical": "#18181a",
+        "tonalRamp": [
+          "#252527",
+          "#3e3e42",
+          "#56565c",
+          "#6e6e77",
+          "#888891",
+          "#a3a3a9",
+          "#cbcbcd",
+          "#f2f2f2"
+        ]
+      },
+      "bar": {
+        "role": "neutral",
+        "displayName": "Chart Stone",
+        "canonical": "#adaba3",
+        "tonalRamp": [
+          "#282725",
+          "#42413d",
+          "#5d5c55",
+          "#79766d",
+          "#929086",
+          "#aaa8a2",
+          "#cecdca",
+          "#f3f2f2"
+        ]
+      },
+      "soon": {
+        "role": "status",
+        "displayName": "Soon Amber",
+        "canonical": "#f2b45a",
+        "tonalRamp": [
+          "#392a13",
+          "#66471a",
+          "#98651b",
+          "#cf8417",
+          "#e89d30",
+          "#e4b167",
+          "#e8d1b0",
+          "#f7f3ed"
+        ]
+      },
+      "alert": {
+        "role": "status",
+        "displayName": "Alert Red",
+        "canonical": "#f0705f",
+        "tonalRamp": [
+          "#391814",
+          "#65231b",
+          "#962b1d",
+          "#cc2e19",
+          "#e64833",
+          "#e27769",
+          "#e7b7b1",
+          "#f7efed"
+        ]
+      },
+      "night-veil": {
+        "role": "neutral",
+        "displayName": "Night Veil",
+        "canonical": "rgba(0, 0, 0, 0.55)"
+      }
+    },
+    "typographyMeta": {
+      "value": {
+        "displayName": "Value",
+        "purpose": "The one big number per tile."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Track title, up to 3 lines."
+      },
+      "poster": {
+        "displayName": "Poster",
+        "purpose": "Next meeting name on the poster tile, up to 4 lines."
+      },
+      "date": {
+        "displayName": "Date",
+        "purpose": "Weekday and date on the stone tile."
+      },
+      "mini": {
+        "displayName": "Mini",
+        "purpose": "Temperatures in forecast mini tiles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Artist, meeting countdown."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tile labels, units, denominators, chips, footer rows. Caps, 0.08em tracking."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curve for flips and settles."
+      },
+      {
+        "name": "flip",
+        "value": "0.6s",
+        "purpose": "A changed value rises 0.35em into place while fading in."
+      },
+      {
+        "name": "settle",
+        "value": "1.2s",
+        "purpose": "Hour bars easing to a new value."
+      },
+      {
+        "name": "accent-drift",
+        "value": "1.5s ease",
+        "purpose": "Registered --accent property recolours the whole accent family when the cover changes."
+      },
+      {
+        "name": "progress",
+        "value": "1s linear",
+        "purpose": "Track bar fill following playback."
+      },
+      {
+        "name": "cover-filter",
+        "value": "0.8s ease",
+        "purpose": "Cover dims to 55% brightness on pause."
+      },
+      {
+        "name": "night-veil",
+        "value": "3s ease",
+        "purpose": "Night dimming layer fading in and out."
+      },
+      {
+        "name": "wander",
+        "value": "60min step-end infinite",
+        "purpose": "Burn-in guard: board steps between whole-pixel offsets up to 5px."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Wander stops; flips become plain fades."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "An ordinary tile: caps label top-left, one big value on the floor with its / denominator bottom-right.",
+      "html": "<section class=\"ds-tile\"><h2 class=\"ds-label\">LVIV · PARTLY CLOUDY</h2><div class=\"ds-value-row\"><span class=\"ds-value\">−6<span class=\"ds-deg\">°</span></span><span class=\"ds-unit\">/ FEELS −11°</span></div></section>",
+      "css": ".ds-tile { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; background: var(--tile, #1e1e21); color: var(--ink, #efece3); padding: 1.25rem; width: 22rem; height: 11rem; display: flex; flex-direction: column; border-radius: 0; } .ds-label { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; margin: 0; } .ds-value-row { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; } .ds-value { font-size: 4.6rem; line-height: 0.95; letter-spacing: -0.02em; } .ds-deg { margin-left: -0.08em; } .ds-unit { font-size: 0.8rem; letter-spacing: 0.08em; }"
+    },
+    {
+      "name": "Accent Tile",
+      "kind": "card",
+      "refersTo": "tile-accent",
+      "description": "Accent tone, tinted from the album cover; slate fallback. Used for local time and the meeting poster.",
+      "html": "<section class=\"ds-tile-accent\"><h2 class=\"ds-label\">LOCAL TIME</h2><div class=\"ds-value-row\"><span class=\"ds-value\">19:52</span><span class=\"ds-unit\">/ MON</span></div></section>",
+      "css": ".ds-tile-accent { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; background: var(--accent, #506182); color: var(--ink, #efece3); padding: 1.25rem; width: 22rem; height: 11rem; display: flex; flex-direction: column; transition: background-color 1.5s ease; } .ds-label { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; margin: 0; } .ds-value-row { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; } .ds-value { font-size: 4.6rem; line-height: 0.95; letter-spacing: -0.02em; } .ds-unit { font-size: 0.8rem; letter-spacing: 0.08em; }"
+    },
+    {
+      "name": "Stone Tile",
+      "kind": "card",
+      "refersTo": "tile-stone",
+      "description": "The one warm-grey tile, dark text: the date with the day of the year as its denominator.",
+      "html": "<section class=\"ds-tile-stone\"><p class=\"ds-date\">MONDAY<br>30 NOVEMBER</p><p class=\"ds-count\">DAY 334/ 365</p></section>",
+      "css": ".ds-tile-stone { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; background: var(--stone, #adaba3); color: var(--stone-ink, #18181a); padding: 1.25rem; width: 40rem; height: 9rem; display: flex; align-items: flex-end; justify-content: space-between; } .ds-date { font-size: 2rem; line-height: 1.05; margin: 0; } .ds-count { font-size: 0.8rem; letter-spacing: 0.08em; margin: 0; }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "State chips, not buttons: active one on Sunk Grey; status chips colour their text.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip is-on\">PLAY</span><span class=\"ds-chip\">PAUSE</span><span class=\"ds-chip is-on is-soon\">OFF SOON</span></div>",
+      "css": ".ds-chips { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; display: flex; gap: 0.25rem; background: var(--tile, #1e1e21); padding: 1rem; } .ds-chip { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink-3, #8c8a83); padding: 0.2rem 0.45rem; } .ds-chip.is-on { background: var(--tile-sunk, #29292d); color: var(--ink, #efece3); } .ds-chip.is-soon { color: var(--soon, #f2b45a); }"
+    },
+    {
+      "name": "Track Bar",
+      "kind": "custom",
+      "refersTo": "bar-fill",
+      "description": "Elapsed over duration with a thin accent bar on a Rule track.",
+      "html": "<section class=\"ds-tile\"><h2 class=\"ds-label\">TRACK</h2><div class=\"ds-value-row\"><span class=\"ds-value\">1:40</span><span class=\"ds-unit\">/ 4:03</span></div><div class=\"ds-bar\"><div class=\"ds-fill\"></div></div></section>",
+      "css": ".ds-tile { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; background: var(--tile, #1e1e21); color: var(--ink, #efece3); padding: 1.25rem; width: 22rem; height: 12rem; display: flex; flex-direction: column; } .ds-label { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; margin: 0; } .ds-value-row { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; } .ds-value { font-size: 4.6rem; line-height: 0.95; letter-spacing: -0.02em; } .ds-unit { font-size: 0.8rem; letter-spacing: 0.08em; } .ds-bar { height: 0.55rem; background: var(--rule, #37373b); margin-top: 1rem; overflow: hidden; } .ds-fill { height: 100%; width: 41%; background: var(--accent, #506182); }"
+    },
+    {
+      "name": "Hour Chart",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Twelve two-hour bars of the next 24h; outage slots take accent, amber or red, annotated with words.",
+      "html": "<div class=\"ds-hc\"><span class=\"ds-note\">OFF 20:32</span><div class=\"ds-bars\"><i style=\"height:40%\" class=\"s\"></i><i style=\"height:14%\" class=\"s\"></i><i></i><i></i><i></i><i></i><i></i><i style=\"height:40%\" class=\"s\"></i><i style=\"height:14%\" class=\"s\"></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-hc { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; position: relative; width: 18rem; height: 8rem; padding: 1.4rem 1rem 1rem; background: var(--tile, #1e1e21); color: var(--ink, #efece3); display: flex; flex-direction: column; } .ds-note { position: absolute; top: 0.4rem; left: 1rem; font-size: 0.8rem; letter-spacing: 0.08em; } .ds-bars { flex: 1; display: flex; align-items: flex-end; gap: 6px; } .ds-bars i { flex: 1; height: 100%; background: var(--bar, #adaba3); opacity: 0.85; } .ds-bars i.s { background: var(--soon, #f2b45a); opacity: 1; }"
+    },
+    {
+      "name": "Forecast Mini Tile",
+      "kind": "card",
+      "refersTo": "tile-mini",
+      "description": "Sunk Grey square inside the forecast tile: hour, weather icon, temperature.",
+      "html": "<div class=\"ds-hour\"><span class=\"ds-ht\">21:00</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/></svg><span class=\"ds-temp\">−7°</span></div>",
+      "css": ".ds-hour { font-family: 'Share Tech Mono', 'JetBrains Mono Variable', ui-monospace, monospace; text-transform: uppercase; font-variant-numeric: tabular-nums; width: 6rem; height: 7rem; background: var(--tile-sunk, #29292d); color: var(--ink, #efece3); padding: 0.5rem 0.75rem; display: flex; flex-direction: column; justify-content: space-between; } .ds-ht { font-size: 0.8rem; color: var(--ink-2, #b9b6ad); } .ds-hour svg { width: 1.4rem; height: 1.4rem; color: var(--ink-2, #b9b6ad); } .ds-temp { font-size: 1.5rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Terminal-Quiet Bento Board",
+    "overview": "A dark slab hung on a slightly lighter charcoal room. On it, a 4-column bento grid of flat square tiles, each holding exactly one fact: a small caps label in the top-left corner, one huge monospaced number sitting on the tile's floor, and its \"/ denominator\" pushed to the bottom-right. Everything is one squarish monospace face in capitals. The board reads like a quiet instrument panel from two metres away and does nothing to ask for attention.\n\nColour is almost absent. The tiles are greys a single step apart; the only hue on the board is the accent family (the time tile, the meeting poster, the progress fills), which is sampled live from the current album cover and muted to a mid-dark tone, falling back to slate when nothing plays or the art is grey. One warm-grey stone tile with dark text gives the grid its counterweight. Amber and red appear only next to words that say why.\n\nThe world was pinned by the owner from a reference image of a dark bento dashboard, and it replaces the earlier blurred-cover \"Gallery Wall\" entirely. Album art lives inside a tile, greyscale, never as an ambient backdrop.",
+    "keyCharacteristics": [
+      "Flat square tiles, no radius, no border, no shadow; depth is only the step between room, frame, tile and sunk tile.",
+      "One mono face, caps everywhere, tabular figures.",
+      "One big number per tile with a \"/ denominator\".",
+      "One hue family on the board, borrowed from the music.",
+      "Zero interaction: no hover, focus or touch states exist anywhere."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Hue Rule",
+        "body": "The board owns no hue of its own. The accent is the album cover's colour, muted; anything that needs \"the colour\" uses `var(--accent)`, never a literal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Speaks Rule",
+        "body": "Amber and red only ever colour a value or bar that sits beside a word naming the state (OFF SOON, OFF NOW, OFF AT 20:32, RECONNECTING). Colour alone never carries a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Tones Rule",
+        "body": "Besides ordinary tiles, only two tile tones exist: accent and stone. Do not add a third.",
+        "section": "colors"
+      },
+      {
+        "name": "The Denominator Rule",
+        "body": "A tile's big value is followed, on the same baseline at the far right, by a Label-size \"/ something\" that gives it scale: / MON, / FEELS −11°, / MIN TO OFF, / 4:03, / HIGH −6°.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tucked Degree Rule",
+        "body": "Mono gives the degree sign a full cell. Any temperature rendered large goes through the `Num` helper, which wraps ° in `.deg` to pull it against the digits. Negative numbers use U+2212 (−), not a hyphen.",
+        "section": "typography"
+      },
+      {
+        "name": "The All-Caps Rule",
+        "body": "Board-authored text is uppercase. Content keeps its own words but is shown in caps through `text-transform`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Slab Rule",
+        "body": "Tiles never lift, glow or carry a border. If something needs separating, it gets its own tile or a 1px Rule line.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every new fact in its own flat square tile with a caps label and one big value with a \"/ denominator\".",
+      "Do use `var(--accent)` for anything that needs colour, so it follows the album cover.",
+      "Do pair Soon Amber and Alert Red with words that name the state.",
+      "Do keep the last good data on screen and show the failure as a Note at the tile's foot.",
+      "Do route large temperatures through `Num` so the degree sign tucks in, and write minus as U+2212.",
+      "Do keep every animation slow and calm, with a reduced-motion fallback."
+    ],
+    "donts": [
+      "Don't add border radius, borders, shadows or blur to tiles.",
+      "Don't put album art behind the board as a blurred backdrop; art lives inside a tile, greyscale.",
+      "Don't add a third tile tone or a fixed brand hue.",
+      "Don't use a second typeface or a bold weight; hierarchy comes from size.",
+      "Don't hard-code a colour, size or duration in a component; use tokens.css.",
+      "Don't add hover, focus or interactive states; nothing on the board is touched."
+    ]
+  }
+}

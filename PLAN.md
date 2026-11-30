@@ -22,7 +22,7 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 │                      │                                             │
 │  ICS feeds ◄──── fetch (60s) ──┐                                   │
 │  Open-Meteo ◄── fetch (10m) ───┼──► Hub (state + dedupe) ──SSE──► Chrome --kiosk
-│  outages (ICS / json) (60s) ───┘          │                    (React UI, ticks
+│  LOE schedule API (60s) ───────┘          │                    (React UI, ticks
 │                                           └── also serves web/dist   every 1s locally)
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -38,7 +38,8 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 | Now playing | AppleScript → Spotify.app | None (one-time macOS automation prompt) | Polls every 1s. The UI interpolates progress between polls. `NOW_PLAYING_MOCK=1` fakes a track for dev off the Mac. |
 | Meetings | Google Calendar "secret iCal address" | Secret URL | Supports multiple feeds (work + personal). Recurring events are expanded and all-day events skipped. |
 | Weather | Open-Meteo | None | Current conditions + the next 8 hours. Lviv coordinates by default. |
-| Power outages | ICS feed **or** `outages.json` | None | Lvivoblenergo has no public API that I could find. Use the calendar your outage sync writes to, or hand-edit the JSON. |
+| Power outages | Lvivoblenergo's schedule API (`api.loe.lviv.ua`, undocumented) | None | Today's and tomorrow's schedules, parsed per queue. Found via [go-off-lviv](https://github.com/petroprotsakh/go-off-lviv). LOE revises schedules during the day, so it polls every 60s. |
+| Air-raid alerts | alerts.in.ua `/v1/alerts/active.json`, or the keyless `ubilling.net.ua/aerialalerts/` feed when there's no token | Personal token (`ALERTS_TOKEN`), optional | Polls every 30s (alerts.in.ua's soft limit is 8–10/min). Reduced to Lviv Oblast: clear, whole oblast, or partial (partial needs the token). |
 | Clock | Browser | — | — |
 
 ## Phases
@@ -53,11 +54,12 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 - [ ] `npm install`, `cp .env.example .env`, fill in the ICS URLs
 - [ ] Run `npm run dev` on the Mac and allow the "control Spotify" automation prompt
 - [ ] Check each widget against reality: does the song match, are the meeting times right (recurring events and time zones especially), does the outage window match the official schedule?
-- [ ] Decide which outage provider to use (ICS from the existing sync vs. manual)
+- [x] Outage source: read Lvivoblenergo's schedule API directly (replaced the ICS/manual providers)
 
 ### Phase 2: Design pass
 - [ ] Tune the layout to the Mac's actual resolution (check `screen.width/height` in the kiosk)
-- [ ] Pick a typeface (SF Pro is the default; Inter or Geist are alternatives)
+- [x] Design system: monochrome dark tokens + Card/Stat/Badge primitives ([web/DESIGN.md](web/DESIGN.md))
+- [x] Pick a typeface: Inter (bundled, works offline)
 - [ ] Take an accent colour from the album art (draw it to a canvas and get the dominant colour) and use it for the progress bar and highlights
 - [ ] Animate track changes (crossfade the art and title)
 - [ ] Make the outage-soon and meeting-soon states hard to miss from across the room
@@ -69,13 +71,13 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 - [ ] Show stale data: "updated 25 min ago" when a source has been failing for a while
 
 ### Phase 4: Nice to have
-- [ ] Outage source that reads Lvivoblenergo directly (scrape or reverse-engineer the site's API), removing the dependency on another app
 - [ ] Google Calendar OAuth source, if the work account blocks secret iCal links (common in Workspace orgs)
 - [ ] An "up next" track from the Spotify queue (would need the Web API)
 - [ ] A burn-in-safe idle mode: show only the clock when music is off and nothing is coming up for 2h+
 
 ## Risks and open questions
 
-- **Work calendar ICS may be disabled** by the Google Workspace admin. In that case, Phase 4's OAuth source moves up to Phase 1.
+- ~~**Work calendar ICS may be disabled**~~: checked 2026-11-30, the work account's secret iCal link works.
+- **LOE API is undocumented** and could change without notice. The parser fails loudly (the widget shows the error) instead of silently reporting "power on".
 - **Time zones on recurring events:** node-ical 0.20's rrule expansion shifted TZID events by the machine's UTC offset and missed some overrides. Upgraded to 0.27 and switched to `expandRecurringEvent`, which was correct in synthetic tests (Kyiv/UTC/New York machine TZ, DST, EXDATE, moved and cancelled occurrences). Still verify in Phase 1 with a real Google feed.
 - **AppleScript + Spotify:** this works today, but Spotify could change its scripting dictionary. The source is isolated, so swapping it for the Web API later means rewriting one file.

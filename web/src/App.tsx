@@ -1,10 +1,13 @@
+import type { CSSProperties } from 'react';
+import { useArtworkAccent } from './lib/artColor';
 import { useDashboard, useNow } from './lib/hooks';
 import { settings } from './settings';
-import { Clock } from './widgets/Clock';
-import { Meetings } from './widgets/Meetings';
-import { NowPlaying } from './widgets/NowPlaying';
-import { Outages } from './widgets/Outages';
-import { Weather } from './widgets/Weather';
+import { MeetingPoster } from './widgets/MeetingPoster';
+import { NowPlayingTile, TrackTimeTile } from './widgets/MusicTiles';
+import { AlertTile } from './widgets/AlertTile';
+import { PowerTile } from './widgets/PowerTiles';
+import { DateTile, TimeTile } from './widgets/TimeTiles';
+import { ForecastTile, WeatherNowTile } from './widgets/WeatherTiles';
 
 function isNight(now: number) {
   const h = new Date(now).getHours();
@@ -16,26 +19,24 @@ export function App() {
   const { state, connected } = useDashboard();
   const now = useNow(1000);
   const { data, errors } = state;
-  const artwork = data.nowPlaying?.track?.artworkUrl;
+  const accent = useArtworkAccent(data.nowPlaying?.track?.artworkUrl);
 
   return (
-    <div className={`app ${isNight(now) ? 'night' : ''}`}>
-      {/* Blurred album art as an ambient background */}
-      <div className="backdrop" style={artwork ? { backgroundImage: `url(${artwork})` } : undefined} />
-
-      <main className="grid">
-        <div className="col-left">
-          <Clock now={now} />
-          <NowPlaying data={data.nowPlaying} error={errors.nowPlaying} now={now} />
-        </div>
-        <div className="col-right">
-          <Meetings data={data.calendar} error={errors.calendar} now={now} />
-          <Outages data={data.outages} error={errors.outages} now={now} />
-          <Weather data={data.weather} error={errors.weather} />
-        </div>
-      </main>
-
-      {!connected && <div className="offline">Reconnecting to server…</div>}
+    <div className="app" style={{ '--accent': accent } as CSSProperties}>
+      <div className="board">
+        <main className="grid">
+          <TimeTile now={now} connected={connected} />
+          <WeatherNowTile data={data.weather} error={errors.weather} />
+          <PowerTile data={data.outages} error={errors.outages} now={now} />
+          <NowPlayingTile data={data.nowPlaying} error={errors.nowPlaying} now={now} />
+          <ForecastTile data={data.weather} />
+          <MeetingPoster data={data.calendar} error={errors.calendar} now={now} />
+          <TrackTimeTile data={data.nowPlaying} now={now} />
+          <AlertTile data={data.alerts} error={errors.alerts} now={now} />
+          <DateTile now={now} />
+        </main>
+      </div>
+      <div className={`night-veil ${isNight(now) ? 'is-on' : ''}`} aria-hidden />
     </div>
   );
 }

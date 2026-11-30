@@ -1,0 +1,55 @@
+/*
+ * Bento board. Flat square tiles on a near-black frame, one squarish monospace face in caps,
+ * huge numerals with a "/ denominator". Rules for using these live in web/DESIGN.md.
+ * Never hard-code a colour or size in a component.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Surfaces ──────────────────────────────────────── */
+  --room: #232325;          /* around the board: lighter than the board, so it reads as a slab */
+  --frame: #111113;         /* the board itself */
+  --tile: #1e1e21;          /* an ordinary tile */
+  --tile-sunk: #29292d;     /* mini tiles inside a tile, chips */
+  --stone: #adaba3;         /* the warm-grey tile */
+  --stone-ink: #18181a;     /* text on the warm-grey tile */
+  /* The accent tile: sampled from the album cover at runtime (lib/artColor.ts), slate when there's no art. */
+  --accent: #506182;
+
+  /* ── Ink ───────────────────────────────────────────── */
+  --ink: #efece3;           /* values, titles */
+  --ink-2: #b9b6ad;         /* labels, captions */
+  --ink-3: #8c8a83;         /* units on dark tiles, hints (≥4.5:1 on --tile) */
+  --rule: #37373b;          /* dividers, bar tracks */
+  --bar: #adaba3;           /* chart fills */
+
+  /* ── Status: always next to words ──────────────────── */
+  --soon: #f2b45a;
+  --alert: #f0705f;
+
+  /* ── Type: one squarish mono, all caps ─────────────── */
+  --font: 'Share Tech Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --text-hint: 0.8rem;      /* tile labels, units */
+  --text-small: 0.95rem;    /* captions */
+  --text-body: 1.35rem;     /* titles inside tiles */
+  --text-mini: 1.5rem;      /* hour temperatures in the forecast mini tiles */
+  --text-date: 2rem;        /* the warm-grey date tile */
+  --text-poster: 2.4rem;    /* the poster tile's caps title */
+  --text-title: 2.6rem;     /* the track title */
+  --text-value: 4.6rem;     /* the one big number per tile */
+  --tracking-label: 0.08em;
+
+  /* ── Space ── */
+  --gutter: 0.75rem;
+  --pad: 1.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --flip: 0.6s;             /* a value changing */
+  --settle: 1.2s;           /* bars easing to a new value */
+}

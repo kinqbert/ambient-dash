@@ -5,12 +5,13 @@ import { extname, join, normalize } from 'node:path';
 import type { ServerEvent } from '../../shared/types';
 import { config } from './config';
 import { Hub } from './hub';
+import { alertsSource } from './sources/alerts';
 import { calendarSource } from './sources/calendar';
 import { nowPlayingSource } from './sources/nowPlaying';
 import { outagesSource } from './sources/outages';
 import { weatherSource } from './sources/weather';
 
-const hub = new Hub([nowPlayingSource, calendarSource, weatherSource, outagesSource]);
+const hub = new Hub([nowPlayingSource, calendarSource, weatherSource, outagesSource, alertsSource]);
 hub.start();
 
 const MIME: Record<string, string> = {
