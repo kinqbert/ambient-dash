@@ -8,6 +8,11 @@ export interface Source<K extends SourceId = SourceId> {
   id: K;
   intervalMs: number;
   fetch(): Promise<SourceData[K]>;
+  /**
+   * Optional equality check used to skip pushing unchanged data. Defaults to comparing JSON.
+   * Useful when a payload contains fields that change every poll but don't matter to the UI.
+   */
+  isSame?(prev: SourceData[K], next: SourceData[K]): boolean;
 }
 
 export type AnySource = { [K in SourceId]: Source<K> }[SourceId];

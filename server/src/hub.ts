@@ -7,7 +7,7 @@ type Listener = (event: ServerEvent) => void;
 export class Hub {
   private state: DashboardState = { data: {}, errors: {} };
   private listeners = new Set<Listener>();
-  private lastJson = new Map<SourceId, string>();
+  private last = new Map<SourceId, { json: string; data: unknown }>();
   private inFlight = new Set<SourceId>();
   private timers: NodeJS.Timeout[] = [];
 
@@ -41,9 +41,11 @@ export class Hub {
       const data = await source.fetch();
       const json = JSON.stringify(data);
       const hadError = source.id in this.state.errors;
-      if (json === this.lastJson.get(source.id) && !hadError) return;
+      const prev = this.last.get(source.id);
+      const same = prev && (prev.json === json || source.isSame?.(prev.data as SourceData[K], data));
+      if (same && !hadError) return;
 
-      this.lastJson.set(source.id, json);
+      this.last.set(source.id, { json, data });
       delete this.state.errors[source.id];
       (this.state.data as Partial<SourceData>)[source.id] = data;
       this.emit({ type: 'update', id: source.id, data } as ServerEvent);
