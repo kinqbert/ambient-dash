@@ -1,0 +1,76 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import type { NowPlaying } from '../../../shared/types';
+import { config } from '../config';
+import type { Source } from './types';
+
+const exec = promisify(execFile);
+
+// Asks the Spotify desktop app directly. Doesn't launch Spotify if it's closed.
+// First run: macOS asks "Terminal wants to control Spotify" — allow it.
+const SCRIPT = `
+if application "Spotify" is not running then return "closed"
+tell application "Spotify"
+  set st to player state as string
+  if st is "stopped" then return "stopped"
+  set t to current track
+  set sep to linefeed
+  return st & sep & (name of t) & sep & (artist of t) & sep & (album of t) & sep & (artwork url of t) & sep & ((duration of t) as string) & sep & ((player position) as string)
+end tell
+`;
+
+const parseNum = (s: string | undefined) => Number((s ?? '').trim().replace(',', '.')) || 0;
+
+async function fromSpotify(): Promise<NowPlaying> {
+  const sampledAt = Date.now();
+  const { stdout } = await exec('osascript', ['-e', SCRIPT], { timeout: 3000 });
+  const lines = stdout.replace(/\n$/, '').split('\n');
+
+  if (lines[0] === 'closed' || lines[0] === 'stopped') {
+    return { status: lines[0], track: null, positionMs: 0, sampledAt };
+  }
+
+  const [state, title, artist, album, artworkUrl, duration, position] = lines;
+  return {
+    status: state === 'playing' ? 'playing' : 'paused',
+    track: {
+      title: title ?? '',
+      artist: artist ?? '',
+      album: album ?? '',
+      artworkUrl: artworkUrl && artworkUrl !== 'missing value' ? artworkUrl : null,
+      durationMs: parseNum(duration),
+    },
+    positionMs: Math.round(parseNum(position) * 1000),
+    sampledAt,
+  };
+}
+
+// Fake track for developing on a non-Mac machine (NOW_PLAYING_MOCK=1).
+const mockStartedAt = Date.now();
+function mock(): NowPlaying {
+  const durationMs = 214_000;
+  return {
+    status: 'playing',
+    track: {
+      title: 'Mock Song Title That Is Fairly Long',
+      artist: 'Some Artist',
+      album: 'Some Album',
+      artworkUrl: null,
+      durationMs,
+    },
+    positionMs: (Date.now() - mockStartedAt) % durationMs,
+    sampledAt: Date.now(),
+  };
+}
+
+export const nowPlayingSource: Source<'nowPlaying'> = {
+  id: 'nowPlaying',
+  intervalMs: 1000,
+  async fetch() {
+    if (config.nowPlaying.mock) return mock();
+    if (process.platform !== 'darwin') {
+      return { status: 'unsupported', track: null, positionMs: 0, sampledAt: Date.now() };
+    }
+    return fromSpotify();
+  },
+};
