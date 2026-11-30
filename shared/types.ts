@@ -38,6 +38,7 @@ export interface WeatherHour {
   temp: number;
   precipProb: number | null;
   code: number;
+  isDay: boolean;
 }
 
 export interface WeatherState {

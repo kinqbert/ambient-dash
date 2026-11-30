@@ -14,6 +14,7 @@ interface OpenMeteoResponse {
     temperature_2m: number[];
     precipitation_probability: (number | null)[];
     weather_code: number[];
+    is_day: number[];
   };
 }
 
@@ -25,7 +26,7 @@ export const weatherSource: Source<'weather'> = {
       latitude: String(config.weather.lat),
       longitude: String(config.weather.lon),
       current: 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m',
-      hourly: 'temperature_2m,precipitation_probability,weather_code',
+      hourly: 'temperature_2m,precipitation_probability,weather_code,is_day',
       forecast_hours: '9',
       timezone: 'auto',
     });
@@ -49,6 +50,7 @@ export const weatherSource: Source<'weather'> = {
         temp: j.hourly.temperature_2m[i + 1]!,
         precipProb: j.hourly.precipitation_probability[i + 1] ?? null,
         code: j.hourly.weather_code[i + 1]!,
+        isDay: j.hourly.is_day[i + 1] === 1,
       })),
     };
   },

@@ -31,7 +31,8 @@ export function NowPlaying({ data, error, now }: Props) {
   return (
     <section className={`now-playing ${status}`}>
       {track.artworkUrl ? (
-        <img className="np-art" src={track.artworkUrl} alt="" />
+        // crossOrigin lets a canvas read the pixels later (album-art accent colour); i.scdn.co sends CORS headers.
+        <img className="np-art" src={track.artworkUrl} alt="" crossOrigin="anonymous" />
       ) : (
         <div className="np-art placeholder">♪</div>
       )}

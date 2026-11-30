@@ -29,8 +29,7 @@ export function Weather({ data, error }: Props) {
       </div>
       <ol className="weather-hours">
         {hourly.slice(0, 8).map((h) => {
-          const hour = Number(h.time.slice(11, 13));
-          const { icon } = describeWeather(h.code, hour >= 7 && hour < 19);
+          const { icon } = describeWeather(h.code, h.isDay);
           return (
             <li key={h.time}>
               <span className="muted">{h.time.slice(11, 13)}</span>

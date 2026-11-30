@@ -51,12 +51,18 @@ export function Outages({ data, error, now }: Props) {
   );
 }
 
-/** 24h bar for today: dark segments = outages, line = now. */
+const HOUR_MS = 3_600_000;
+/** Hours of history shown left of the "now" line; the rest of the 24h strip looks ahead. */
+const STRIP_PAST_HOURS = 4;
+
+/** Rolling 24h bar starting a few hours back: red segments = outages, line = now. */
 function DayStrip({ windows, now }: { windows: OutageWindow[]; now: number }) {
-  const dayStart = new Date(now);
-  dayStart.setHours(0, 0, 0, 0);
-  const t0 = dayStart.getTime();
-  const pct = (t: number) => `${Math.min(100, Math.max(0, ((t - t0) / DAY_MS) * 100))}%`;
+  const t0 = new Date(now);
+  t0.setMinutes(0, 0, 0);
+  t0.setHours(t0.getHours() - STRIP_PAST_HOURS);
+  const start = t0.getTime();
+  const pct = (t: number) => `${Math.min(100, Math.max(0, ((t - start) / DAY_MS) * 100))}%`;
+  const labels = [0, 6, 12, 18, 24].map((h) => String(new Date(start + h * HOUR_MS).getHours()).padStart(2, '0'));
 
   return (
     <div className="day-strip">
@@ -64,9 +70,9 @@ function DayStrip({ windows, now }: { windows: OutageWindow[]; now: number }) {
         {windows.map((w) => {
           const s = new Date(w.start).getTime();
           const e = new Date(w.end).getTime();
-          if (e <= t0 || s >= t0 + DAY_MS) return null;
-          const left = Math.max(s, t0);
-          const right = Math.min(e, t0 + DAY_MS);
+          if (e <= start || s >= start + DAY_MS) return null;
+          const left = Math.max(s, start);
+          const right = Math.min(e, start + DAY_MS);
           return (
             <div
               key={w.start}
@@ -78,11 +84,9 @@ function DayStrip({ windows, now }: { windows: OutageWindow[]; now: number }) {
         <div className="day-strip-now" style={{ left: pct(now) }} />
       </div>
       <div className="day-strip-labels">
-        <span>00</span>
-        <span>06</span>
-        <span>12</span>
-        <span>18</span>
-        <span>24</span>
+        {labels.map((l, i) => (
+          <span key={i}>{l}</span>
+        ))}
       </div>
     </div>
   );
