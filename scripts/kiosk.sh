@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds if needed, starts the server, keeps the Mac awake, opens Chrome full screen.
+# Builds the frontend, starts the server, keeps the Mac awake, opens Chrome full screen.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -7,7 +7,8 @@ PORT="${PORT:-$(grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2 || true)}"
 PORT="${PORT:-4000}"
 URL="http://localhost:$PORT"
 
-[ -d web/dist ] || npm run build
+# Always rebuild (a few seconds) so a `git pull` never leaves the kiosk serving a stale frontend.
+npm run build
 
 npm start &
 SERVER_PID=$!
