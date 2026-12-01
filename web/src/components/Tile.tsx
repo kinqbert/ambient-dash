@@ -6,7 +6,7 @@ interface TileProps {
   label: ReactNode;
   /** Right side of the header: chips, a small figure. */
   aside?: ReactNode;
-  tone?: 'accent' | 'stone';
+  tone?: 'accent' | 'stone' | 'soon' | 'alert';
   error?: string;
   className?: string;
   children?: ReactNode;
@@ -26,11 +26,11 @@ export function Tile({ area, label, aside, tone, error, className = '', children
   );
 }
 
-/** The tile's one big number, with its "/ denominator". Remounting on change replays the flip. */
+/** The tile's one big number, with its "/ denominator". Flips in once on mount; later updates swap in place. */
 export function Value({ value, unit, tone }: { value: string; unit?: string; tone?: 'soon' | 'alert' }) {
   return (
     <div className={`value-row ${tone ? `is-${tone}` : ''}`}>
-      <span className="value flip" key={value}>
+      <span className="value flip">
         <Num text={value} />
       </span>
       {unit && <span className="value-unit">{unit}</span>}

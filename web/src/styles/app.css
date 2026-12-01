@@ -9,7 +9,7 @@
 .app {
   position: relative;
   height: 100%;
-  padding: 2.5vh 2vw;
+  padding: 2.5vh 0;
   transition: --accent 1.5s ease;
   animation: fade-in 0.8s ease both;
 }
@@ -49,9 +49,15 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  transition: background-color 1.5s ease;
 }
 .tile.is-accent { background: var(--accent); transition: background-color 1.5s ease; }
 .tile.is-stone { background: var(--stone); color: var(--stone-ink); }
+/* A status tile floods with its colour; ink flips dark so everything inside stays readable. */
+.tile.is-alert { background: var(--alert); }
+.tile.is-soon { background: var(--soon); }
+.tile.is-alert, .tile.is-soon { --ink: var(--status-ink); --ink-2: var(--status-ink-2); --rule: var(--status-rule); color: var(--ink); }
+.tile.is-alert .note, .tile.is-soon .note { color: var(--ink); }
 .tile-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 1.6rem; }
 .tile-label {
   font-size: var(--text-hint);

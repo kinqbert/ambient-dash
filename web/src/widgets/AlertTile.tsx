@@ -36,10 +36,11 @@ export function AlertTile({ data, error, now }: Props) {
     <Tile
       area="alert"
       label={label}
+      tone={active ? 'alert' : 'soon'}
       aside={<span className={`chip is-on ${active ? 'is-alert' : 'is-soon'}`}>{active ? 'ALERT' : 'PARTIAL'}</span>}
       error={error}
     >
-      <Value value={elapsed} unit="/ H ON ALERT" tone={active ? 'alert' : 'soon'} />
+      <Value value={elapsed} unit="/ H ON ALERT" />
       <Foot
         left={active ? 'WHOLE OBLAST' : `${(data.areas[0] ?? 'PART OF OBLAST').toUpperCase()}${data.areas.length > 1 ? ` +${data.areas.length - 1}` : ''}`}
         right={data.since ? `SINCE ${fmtTime(data.since)}` : ''}

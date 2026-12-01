@@ -27,6 +27,10 @@
   /* ── Status: always next to words ──────────────────── */
   --soon: #f2b45a;
   --alert: #f0705f;
+  /* Ink on a tile flooded with --soon / --alert. */
+  --status-ink: #18181a;
+  --status-ink-2: #3a2f25;
+  --status-rule: rgba(24, 24, 26, 0.3);
 
   /* ── Type: one squarish mono, all caps ─────────────── */
   --font: 'Share Tech Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
