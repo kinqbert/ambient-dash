@@ -15,11 +15,11 @@ Owner pin (binding, replaces the Gallery Wall and its "no cards / blurred cover"
 
 THESIS: A terminal-quiet bento board: every fact gets its own flat tile, a caps label and one huge monospaced number with its denominator. Refuses blurred-art ambience and loose floating type.
 
-OWN-WORLD: Near-black frame (#111113) on a charcoal room, tiles one step lighter (#1e1e21), square corners, 12px gutters, no borders or shadows. One accent tile family tinted from the current cover (muted, ~40% lightness; slate blue when there's no art) and one warm-grey tile (#adaba3) with dark text. Off-white ink (#efece3). Share Tech Mono for everything, JetBrains Mono as the Cyrillic fallback. Album art shown inside a tile, greyscale, like the reference portraits.
+OWN-WORLD: Near-black frame (#111113) on a charcoal room, tiles one step lighter (#1e1e21), square corners, 12px gutters, no borders or shadows. One accent tile family tinted from the current cover (muted, ~40% lightness; slate blue when there's no art) and one warm-grey tile (#adaba3) with dark text. Off-white ink (#efece3). Share Tech Mono for everything, JetBrains Mono as the Cyrillic fallback. Album art shown inside a tile as a full-colour square.
 
 STORY: Glance: track and progress (wide tile + poster), time, power, next meeting, weather — each answers in one number.
 
-FIRST VIEWPORT: 1440×900. Ticker bar: dots logo, date, city weather, feels-like, wind, power state; right: tiny cover + artist. Grid 4×2 (bento): R1 c1 time (accent) over weather-now; c2 power (tall); c3–4 now playing (title, artist, greyscale cover, play/pause chips). R2 c1 forecast (hour mini-tiles); c2 accent poster for the next meeting; c3 track time with bar; c4 ring; c3–4 under them a warm-grey date tile.
+FIRST VIEWPORT: 1440×900. Ticker bar: dots logo, date, city weather, feels-like, wind, power state; right: tiny cover + artist. Grid 4×2 (bento): R1 c1 time (accent) over weather-now; c2 power (tall); c3–4 now playing (title, artist, square full-colour cover, play/pause chips). R2 c1 forecast (hour mini-tiles); c2 accent poster for the next meeting; c3 track time with bar; c4 ring; c3–4 under them a warm-grey date tile.
 
 FORM: seed: none (pinned) — "can we make something exactly like this? maybe a bit different colors, but styling IMO should be the same". The colour difference: the accent family is sampled from the album cover instead of fixed slate. Signature motion: values change with a quick vertical flip (rise), the ring and bars ease to new values; burn-in wander and night veil retained.
 

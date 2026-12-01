@@ -21,7 +21,7 @@ function position(data: NowPlaying, now: number) {
   return Math.min(data.positionMs + elapsed, track.durationMs);
 }
 
-/** The wide tile: the track title big, the cover in greyscale on the right, play/pause as chips. */
+/** The wide tile: the track title big, the square cover on the right, play/pause as chips. */
 export function NowPlayingTile({ data, error }: Props) {
   const track = data?.track;
   const chips = (

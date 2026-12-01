@@ -364,7 +364,7 @@
   ],
   "narrative": {
     "northStar": "The Terminal-Quiet Bento Board",
-    "overview": "A dark slab hung on a slightly lighter charcoal room. On it, a 4-column bento grid of flat square tiles, each holding exactly one fact: a small caps label in the top-left corner, one huge monospaced number sitting on the tile's floor, and its \"/ denominator\" pushed to the bottom-right. Everything is one squarish monospace face in capitals. The board reads like a quiet instrument panel from two metres away and does nothing to ask for attention.\n\nColour is almost absent. The tiles are greys a single step apart; the only hue on the board is the accent family (the time tile, the meeting poster, the progress fills), which is sampled live from the current album cover and muted to a mid-dark tone, falling back to slate when nothing plays or the art is grey. One warm-grey stone tile with dark text gives the grid its counterweight. Amber and red appear only next to words that say why.\n\nThe world was pinned by the owner from a reference image of a dark bento dashboard, and it replaces the earlier blurred-cover \"Gallery Wall\" entirely. Album art lives inside a tile, greyscale, never as an ambient backdrop.",
+    "overview": "A dark slab hung on a slightly lighter charcoal room. On it, a 4-column bento grid of flat square tiles, each holding exactly one fact: a small caps label in the top-left corner, one huge monospaced number sitting on the tile's floor, and its \"/ denominator\" pushed to the bottom-right. Everything is one squarish monospace face in capitals. The board reads like a quiet instrument panel from two metres away and does nothing to ask for attention.\n\nColour is almost absent. The tiles are greys a single step apart; the only hue on the board is the accent family (the time tile, the meeting poster, the progress fills), which is sampled live from the current album cover and muted to a mid-dark tone, falling back to slate when nothing plays or the art is grey. One warm-grey stone tile with dark text gives the grid its counterweight. Amber and red appear only next to words that say why.\n\nThe world was pinned by the owner from a reference image of a dark bento dashboard, and it replaces the earlier blurred-cover \"Gallery Wall\" entirely. Album art lives inside a tile, in full colour, never as an ambient backdrop.",
     "keyCharacteristics": [
       "Flat square tiles, no radius, no border, no shadow; depth is only the step between room, frame, tile and sunk tile.",
       "One mono face, caps everywhere, tabular figures.",
@@ -419,7 +419,7 @@
     ],
     "donts": [
       "Don't add border radius, borders, shadows or blur to tiles.",
-      "Don't put album art behind the board as a blurred backdrop; art lives inside a tile, greyscale.",
+      "Don't put album art behind the board as a blurred backdrop; art lives inside a tile as a square, in full colour.",
       "Don't add a third tile tone or a fixed brand hue.",
       "Don't use a second typeface or a bold weight; hierarchy comes from size.",
       "Don't hard-code a colour, size or duration in a component; use tokens.css.",

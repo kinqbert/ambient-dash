@@ -114,8 +114,10 @@
 .foot-row:first-of-type { margin-top: var(--space-2); }
 
 /* ── Now playing ────────────────────────────────────────── */
-.playing-body { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-3); }
-.playing-text { flex: 1; min-width: 0; }
+/* The body is a size container so the cover can be sized as a true square: as tall as the body
+   allows (minus its caption), but never wider than 45% of the tile. */
+.playing-body { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-3); container-type: size; }
+.playing-text { flex: 1; min-width: 0; align-self: flex-end; }
 .track-title {
   font-size: var(--text-title);
   line-height: 1.05;
@@ -125,11 +127,16 @@
 .track-title.is-quiet { margin-top: auto; color: var(--ink-3); }
 .playing.is-idle .tile-head + .track-title { margin-top: auto; }
 .track-artist { margin-top: var(--space-2); font-size: var(--text-body); color: var(--ink-2); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cover-wrap { height: 100%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); min-height: 0; }
-.cover-note { font-size: var(--text-hint); letter-spacing: var(--tracking-label); color: var(--ink-2); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cover { flex: 1; min-height: 0; width: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.8s ease; }
+.cover-wrap {
+  --cover-caption: calc(var(--text-hint) * 1.2 + var(--space-2));
+  --cover-size: min(100cqh - var(--cover-caption), 45cqw);
+  flex: none; width: var(--cover-size);
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.cover-note { font-size: var(--text-hint); line-height: 1.2; letter-spacing: var(--tracking-label); color: var(--ink-2); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover { display: block; width: var(--cover-size); height: var(--cover-size); aspect-ratio: 1; object-fit: cover; transition: filter 0.8s ease; }
 .cover.is-empty { background: var(--tile-sunk); }
-.playing.is-paused .cover { filter: grayscale(1) brightness(0.55); }
+.playing.is-paused .cover { filter: brightness(0.55); }
 
 /* ── Track time ─────────────────────────────────────────── */
 .track-time .value-row { margin-top: auto; }

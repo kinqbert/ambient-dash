@@ -119,7 +119,7 @@ A dark slab hung on a slightly lighter charcoal room. On it, a 4-column bento gr
 
 Colour is almost absent. The tiles are greys a single step apart; the only hue on the board is the accent family (the time tile, the meeting poster, the progress fills), which is sampled live from the current album cover and muted to a mid-dark tone, falling back to slate when nothing plays or the art is grey. One warm-grey stone tile with dark text gives the grid its counterweight. Amber and red appear only next to words that say why.
 
-The world was pinned by the owner from a reference image of a dark bento dashboard, and it replaces the earlier blurred-cover "Gallery Wall" entirely. Album art lives inside a tile, greyscale, never as an ambient backdrop.
+The world was pinned by the owner from a reference image of a dark bento dashboard, and it replaces the earlier blurred-cover "Gallery Wall" entirely. Album art lives inside a tile, in full colour, never as an ambient backdrop.
 
 **Key Characteristics:**
 - Flat square tiles, no radius, no border, no shadow; depth is only the step between room, frame, tile and sunk tile.
@@ -244,7 +244,7 @@ Twelve two-hour bars for the next 24 hours, 6px apart, filled in the `bar` stone
 - **Hour chart (power tile):** 12 full-height two-hour bars for the next 24h, grey for the share with power and the status colour stacked on top for the share without, so colour and height always agree; the first outage is annotated in caps (`OFF 20:32` / `ON 21:09`).
 
 ### Now Playing
-Track title in Title size, artist in Body Ash Ink, the cover on the right as a square inside the tile, greyscale with slight contrast; paused darkens it to 55% brightness. PLAY / PAUSE chips show state. Idle states show a quiet Dust Ink title (NOTHING PLAYING, SPOTIFY IS CLOSED).
+Track title in Title size, artist in Body Ash Ink, the cover on the right as a true square inside the tile (sized from the body height, capped at 45% of the tile width), in full colour; paused darkens it to 55% brightness. PLAY / PAUSE chips show state. Idle states show a quiet Dust Ink title (NOTHING PLAYING, SPOTIFY IS CLOSED).
 
 ### Meeting Poster
 An accent tile with the line art top-right, the meeting name in Poster size on the floor, a Body countdown (amber when soon), Label time lines and pagination dots for upcoming meetings.
@@ -272,7 +272,7 @@ A 3×2 grid of Sunk Grey squares: hour in Ash Ink top-left, a lucide weather ico
 
 ### Don't:
 - **Don't** add border radius, borders, shadows or blur to tiles.
-- **Don't** put album art behind the board as a blurred backdrop; art lives inside a tile, greyscale.
+- **Don't** put album art behind the board as a blurred backdrop; art lives inside a tile as a square, in full colour.
 - **Don't** add a third tile tone or a fixed brand hue.
 - **Don't** use a second typeface or a bold weight; hierarchy comes from size.
 - **Don't** hard-code a colour, size or duration in a component; use tokens.css.
