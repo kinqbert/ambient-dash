@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the frontend, starts the server, keeps the Mac awake, opens Chrome full screen.
+# The whole kiosk: production server with auto-update (scripts/supervise.sh), the Mac kept awake,
+# and Chrome full screen on the dashboard.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -7,17 +8,17 @@ PORT="${PORT:-$(grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2 || true)}"
 PORT="${PORT:-4000}"
 URL="http://localhost:$PORT"
 
-# Always rebuild (a few seconds) so a `git pull` never leaves the kiosk serving a stale frontend.
-npm run build
+./scripts/supervise.sh &
+SUPERVISOR_PID=$!
+trap 'kill -TERM $SUPERVISOR_PID 2>/dev/null || true' EXIT
 
-npm start &
-SERVER_PID=$!
-trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+until curl -sf "$URL/api/health" >/dev/null; do
+  kill -0 "$SUPERVISOR_PID" 2>/dev/null || { echo "server failed to start" >&2; exit 1; }
+  sleep 0.5
+done
 
-until curl -sf "$URL/api/health" >/dev/null; do sleep 0.5; done
-
-# Keep display + system awake for as long as the server runs.
-caffeinate -dimsu -w "$SERVER_PID" &
+# Keep display + system awake for as long as the supervisor runs.
+caffeinate -dimsu -w "$SUPERVISOR_PID" &
 
 # Separate Chrome profile so kiosk mode doesn't hijack your normal Chrome windows.
 open -na "Google Chrome" --args \
@@ -25,4 +26,4 @@ open -na "Google Chrome" --args \
   --user-data-dir="$HOME/.ambient-dash-chrome" \
   --noerrdialogs --disable-session-crashed-bubble --disable-infobars
 
-wait "$SERVER_PID"
+wait "$SUPERVISOR_PID"

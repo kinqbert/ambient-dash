@@ -67,7 +67,8 @@ An always-on dashboard for the spare Mac that also plays music. You glance at it
 ### Phase 3: Always-on
 - [ ] Add a `launchd` agent so the kiosk starts at login (`~/Library/LaunchAgents/dev.kinqbert.ambient-dash.plist`)
 - [ ] macOS settings: auto-login, never sleep the display while on power, hide the Dock and menu bar
-- [ ] Self-healing: the frontend reloads itself when the server's build hash changes, and the backend retries with backoff
+- [x] Self-healing: the frontend reloads itself when the server's build hash changes; the supervisor restarts a crashed server
+- [x] Auto-deploy: `npm run prod` / `kiosk` pull from GitHub every 5 min, verify (typecheck, tests, build) and restart; failed commits are rolled back
 - [ ] Show stale data: "updated 25 min ago" when a source has been failing for a while
 
 ### Phase 4: Nice to have

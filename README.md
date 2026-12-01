@@ -17,8 +17,15 @@ cp .env.example .env              # fill in CALENDAR_ICS_URLS etc.
 
 ```bash
 npm run dev     # server :4000 + Vite :5173 with hot reload → open http://localhost:5173
-npm run kiosk   # on the Mac: build, start, open Chrome full screen, keep the Mac awake
+npm run prod    # production server that keeps itself up to date from GitHub (no browser)
+npm run kiosk   # on the Mac: `prod` + Chrome full screen + keep the Mac awake
 ```
+
+**Auto-update (`prod` / `kiosk`):** every 5 minutes the supervisor (`scripts/supervise.sh`) runs `git fetch`. If `origin/<branch>` moved forward, it fast-forwards, runs `npm ci` when the lockfile changed, then typecheck, tests and a build into `web/dist-next`. Only if all of that passes does it swap the build in and restart the server. The open kiosk page sees the new build id when it reconnects and reloads itself. A failing commit is rolled back and skipped until a newer one arrives. It never touches a checkout with local edits or local-only commits. It also restarts the server if it crashes.
+
+- `UPDATE_INTERVAL=600 npm run kiosk` changes the check interval (seconds).
+- `UPDATE_BRANCH=main` follows a different branch.
+- The Mac needs to be able to `git fetch` without a prompt: an SSH key without a passphrase, or one held in the keychain.
 
 The first run on the Mac shows a macOS prompt asking whether Terminal (or iTerm) can control Spotify. Allow it. If you dismissed it, go to System Settings → Privacy & Security → Automation.
 
