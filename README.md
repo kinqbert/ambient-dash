@@ -18,7 +18,7 @@ cp .env.example .env              # fill in CALENDAR_ICS_URLS etc.
 ```bash
 npm run dev     # server :4000 + Vite :5173 with hot reload → open http://localhost:5173
 npm run prod    # production server that keeps itself up to date from GitHub (no browser)
-npm run kiosk   # on the Mac: `prod` + Chrome full screen + keep the Mac awake
+npm run kiosk   # on the Mac: `prod` + Brave/Chrome full screen + keep the Mac awake
 ```
 
 **Auto-update (`prod` / `kiosk`):** every 5 minutes the supervisor (`scripts/supervise.sh`) runs `git fetch`. If `origin/<branch>` moved forward, it fast-forwards, runs `npm ci` when the lockfile changed, then typecheck, tests and a build into `web/dist-next`. Only if all of that passes does it swap the build in and restart the server. The open kiosk page sees the new build id when it reconnects and reloads itself. A failing commit is rolled back and skipped until a newer one arrives. It never touches a checkout with local edits or local-only commits. It also restarts the server if it crashes.
@@ -31,7 +31,7 @@ The first run on the Mac shows a macOS prompt asking whether Terminal (or iTerm)
 
 Working on another machine? Set `NOW_PLAYING_MOCK=1` in `.env` to get a fake playing track.
 
-To leave kiosk mode, press `⌘Q` in Chrome.
+To leave kiosk mode, press `⌘Q` in the browser. The browser is the first of Brave, Chrome, Chromium, Edge that is installed; set `KIOSK_BROWSER` (env or `.env`) to pick one.
 
 ## Adding a widget
 

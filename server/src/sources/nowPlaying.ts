@@ -11,11 +11,11 @@ const exec = promisify(execFile);
 const SCRIPT = `
 if application "Spotify" is not running then return "closed"
 tell application "Spotify"
-  set st to player state as string
-  if st is "stopped" then return "stopped"
-  set t to current track
+  set playerState to player state as string
+  if playerState is "stopped" then return "stopped"
+  set theTrack to current track
   set sep to linefeed
-  return st & sep & (name of t) & sep & (artist of t) & sep & (album of t) & sep & (artwork url of t) & sep & ((duration of t) as string) & sep & ((player position) as string)
+  return playerState & sep & (name of theTrack) & sep & (artist of theTrack) & sep & (album of theTrack) & sep & (artwork url of theTrack) & sep & ((duration of theTrack) as string) & sep & ((player position) as string)
 end tell
 `;
 
