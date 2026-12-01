@@ -1,17 +1,26 @@
 import { useEffect, useState } from 'react';
 import type { DashboardState, ServerEvent, SourceData } from '../../../shared/types';
 
-/** Subscribes to the server's SSE stream. EventSource reconnects on its own; the server re-sends a snapshot. */
+/**
+ * Subscribes to the server's SSE stream. EventSource reconnects on its own; the server re-sends a snapshot.
+ * If a reconnect lands on a server serving a different frontend build (after an auto-update), the page reloads.
+ */
 export function useDashboard() {
   const [state, setState] = useState<DashboardState>({ data: {}, errors: {} });
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
     const es = new EventSource('/api/stream');
+    let build: string | null = null;
     es.onopen = () => setConnected(true);
     es.onerror = () => setConnected(false);
     es.onmessage = (msg) => {
       const event = JSON.parse(msg.data) as ServerEvent;
+      if (event.type === 'hello') {
+        if (build && build !== event.build && event.build !== 'dev') window.location.reload();
+        build = event.build;
+        return;
+      }
       setState((prev) => {
         switch (event.type) {
           case 'snapshot':

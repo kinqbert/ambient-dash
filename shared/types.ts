@@ -93,6 +93,8 @@ export type UpdateEvent = {
 }[SourceId];
 
 export type ServerEvent =
+  /** Sent first on every connection: identifies the frontend build the server is serving. */
+  | { type: 'hello'; build: string }
   | { type: 'snapshot'; state: DashboardState }
   | UpdateEvent
   | { type: 'error'; id: SourceId; message: string };
